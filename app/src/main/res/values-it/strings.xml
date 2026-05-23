@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">Playlist</string>
+    <string name="add_folder">Aggiungi cartella</string>
+    <string name="no_audio_folder_title">Nessuna cartella audio trovata</string>
+    <string name="scanning">Scansione in corso...</string>
+    <string name="metadata_enriching_hint">Completamento dei metadati album/titolo in background. La riproduzione è già disponibile.</string>
+    <string name="car_mode_hint">Suggerimento modalità auto: consenti notifiche, attività in background e batteria senza restrizioni per mantenere stabili cast e controlli nella schermata di blocco.</string>
+    <string name="recent_played">Riprodotti di recente</string>
+    <string name="last_played_file">Ultimo file riprodotto: %1$s</string>
+    <string name="last_played_time">Ultima riproduzione: %1$s</string>
+    <string name="never_played">Mai riprodotto</string>
+    <string name="list_title_fallback">Elenco</string>
+    <string name="no_playlist_selected">Nessuna playlist selezionata</string>
+    <string name="now_playing">In riproduzione</string>
+    <string name="not_started">Non avviato</string>
+    <string name="sort_file_name">Nome file</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_title">Titolo</string>
+    <string name="play_mode_loop">Ripeti</string>
+    <string name="play_mode_shuffle">Casuale</string>
+    <string name="play_mode_single">Singolo</string>
+    <string name="cd_refresh">Aggiorna</string>
+    <string name="cd_add_folder">Aggiungi cartella</string>
+    <string name="cd_play">Riproduci</string>
+    <string name="cd_pause">Pausa</string>
+    <string name="cd_play_recent">Riproduci recente</string>
+    <string name="cd_back">Indietro</string>
+    <string name="cd_previous">Brano precedente</string>
+    <string name="cd_next">Brano successivo</string>
+    <string name="cd_seek_back_15">Indietro di 15 secondi</string>
+    <string name="cd_seek_forward_15">Avanti di 15 secondi</string>
+    <string name="notification_preparing">Preparazione della riproduzione</string>
+    <string name="folder_fallback">Cartella</string>
+</resources>

@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">Listes de lecture</string>
+    <string name="add_folder">Ajouter un dossier</string>
+    <string name="no_audio_folder_title">Aucun dossier audio trouvé pour le moment</string>
+    <string name="scanning">Analyse en cours...</string>
+    <string name="metadata_enriching_hint">Les métadonnées album/titre sont complétées en arrière-plan. La lecture est disponible immédiatement.</string>
+    <string name="car_mode_hint">Astuce mode voiture : autorisez les notifications, l\'activité en arrière-plan et la batterie illimitée pour une diffusion et des commandes d\'écran verrouillé stables.</string>
+    <string name="recent_played">Récents</string>
+    <string name="last_played_file">Dernier fichier lu : %1$s</string>
+    <string name="last_played_time">Dernière lecture : %1$s</string>
+    <string name="never_played">Jamais lu</string>
+    <string name="list_title_fallback">Liste</string>
+    <string name="no_playlist_selected">Aucune liste sélectionnée</string>
+    <string name="now_playing">Lecture en cours</string>
+    <string name="not_started">Non démarré</string>
+    <string name="sort_file_name">Nom de fichier</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_title">Titre</string>
+    <string name="play_mode_loop">Boucle</string>
+    <string name="play_mode_shuffle">Aléatoire</string>
+    <string name="play_mode_single">Unique</string>
+    <string name="cd_refresh">Actualiser</string>
+    <string name="cd_add_folder">Ajouter un dossier</string>
+    <string name="cd_play">Lire</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_play_recent">Lire le récent</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_previous">Piste précédente</string>
+    <string name="cd_next">Piste suivante</string>
+    <string name="cd_seek_back_15">Reculer de 15 secondes</string>
+    <string name="cd_seek_forward_15">Avancer de 15 secondes</string>
+    <string name="notification_preparing">Préparation de la lecture</string>
+    <string name="folder_fallback">Dossier</string>
+</resources>

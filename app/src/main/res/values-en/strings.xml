@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">Playlists</string>
+    <string name="add_folder">Add Folder</string>
+    <string name="no_audio_folder_title">No audio folders found yet</string>
+    <string name="scanning">Scanning...</string>
+    <string name="metadata_enriching_hint">Completing album/title metadata in the background. Playback is available now.</string>
+    <string name="car_mode_hint">Car mode tip: allow notifications, background activity, and unrestricted battery for stable casting and lock-screen controls.</string>
+    <string name="recent_played">Recently Played</string>
+    <string name="last_played_file">Last played file: %1$s</string>
+    <string name="last_played_time">Last played time: %1$s</string>
+    <string name="never_played">Never played</string>
+    <string name="list_title_fallback">List</string>
+    <string name="no_playlist_selected">No playlist selected</string>
+    <string name="now_playing">Now Playing</string>
+    <string name="not_started">Not started</string>
+    <string name="sort_file_name">File Name</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_title">Title</string>
+    <string name="play_mode_loop">Loop</string>
+    <string name="play_mode_shuffle">Shuffle</string>
+    <string name="play_mode_single">Single</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_add_folder">Add folder</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_play_recent">Play recent</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_next">Next track</string>
+    <string name="cd_seek_back_15">Seek backward 15 seconds</string>
+    <string name="cd_seek_forward_15">Seek forward 15 seconds</string>
+    <string name="notification_preparing">Preparing playback</string>
+    <string name="folder_fallback">Folder</string>
+</resources>

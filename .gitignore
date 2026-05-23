@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IDE
+.idea/
+*.iml
+
+# Local SDK config
+local.properties
+
+# OS
+.DS_Store
+
+# Kotlin
+.kotlinc/
+.kotlin/
+
+# Logs
+*.log

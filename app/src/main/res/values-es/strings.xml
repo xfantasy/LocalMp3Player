@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">Listas de reproducción</string>
+    <string name="add_folder">Agregar carpeta</string>
+    <string name="no_audio_folder_title">Aún no se encontraron carpetas de audio</string>
+    <string name="scanning">Escaneando...</string>
+    <string name="metadata_enriching_hint">Completando metadatos de álbum/título en segundo plano. La reproducción está disponible ahora.</string>
+    <string name="car_mode_hint">Consejo para modo coche: permite notificaciones, actividad en segundo plano y batería sin restricciones para mantener estable la proyección y el control en pantalla de bloqueo.</string>
+    <string name="recent_played">Reproducido recientemente</string>
+    <string name="last_played_file">Último archivo reproducido: %1$s</string>
+    <string name="last_played_time">Última reproducción: %1$s</string>
+    <string name="never_played">Nunca reproducido</string>
+    <string name="list_title_fallback">Lista</string>
+    <string name="no_playlist_selected">No se seleccionó ninguna lista</string>
+    <string name="now_playing">Reproduciendo</string>
+    <string name="not_started">Sin iniciar</string>
+    <string name="sort_file_name">Nombre de archivo</string>
+    <string name="sort_album">Álbum</string>
+    <string name="sort_title">Título</string>
+    <string name="play_mode_loop">Bucle</string>
+    <string name="play_mode_shuffle">Aleatorio</string>
+    <string name="play_mode_single">Individual</string>
+    <string name="cd_refresh">Actualizar</string>
+    <string name="cd_add_folder">Agregar carpeta</string>
+    <string name="cd_play">Reproducir</string>
+    <string name="cd_pause">Pausa</string>
+    <string name="cd_play_recent">Reproducir reciente</string>
+    <string name="cd_back">Atrás</string>
+    <string name="cd_previous">Pista anterior</string>
+    <string name="cd_next">Siguiente pista</string>
+    <string name="cd_seek_back_15">Retroceder 15 segundos</string>
+    <string name="cd_seek_forward_15">Adelantar 15 segundos</string>
+    <string name="notification_preparing">Preparando reproducción</string>
+    <string name="folder_fallback">Carpeta</string>
+</resources>

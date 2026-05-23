@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">プレイリスト</string>
+    <string name="add_folder">フォルダを追加</string>
+    <string name="no_audio_folder_title">まだオーディオフォルダが見つかっていません</string>
+    <string name="scanning">スキャン中...</string>
+    <string name="metadata_enriching_hint">アルバム/タイトルのメタデータをバックグラウンドで補完中です。再生はすぐに可能です。</string>
+    <string name="car_mode_hint">車載モードのヒント: 通知、バックグラウンド動作、バッテリー無制限を許可すると、キャストとロック画面操作が安定します。</string>
+    <string name="recent_played">最近再生</string>
+    <string name="last_played_file">最後に再生したファイル: %1$s</string>
+    <string name="last_played_time">最終再生時刻: %1$s</string>
+    <string name="never_played">未再生</string>
+    <string name="list_title_fallback">リスト</string>
+    <string name="no_playlist_selected">プレイリストが選択されていません</string>
+    <string name="now_playing">再生中</string>
+    <string name="not_started">未開始</string>
+    <string name="sort_file_name">ファイル名</string>
+    <string name="sort_album">アルバム</string>
+    <string name="sort_title">タイトル</string>
+    <string name="play_mode_loop">ループ</string>
+    <string name="play_mode_shuffle">シャッフル</string>
+    <string name="play_mode_single">1曲リピート</string>
+    <string name="cd_refresh">更新</string>
+    <string name="cd_add_folder">フォルダを追加</string>
+    <string name="cd_play">再生</string>
+    <string name="cd_pause">一時停止</string>
+    <string name="cd_play_recent">最近再生を再生</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_previous">前の曲</string>
+    <string name="cd_next">次の曲</string>
+    <string name="cd_seek_back_15">15秒戻る</string>
+    <string name="cd_seek_forward_15">15秒進む</string>
+    <string name="notification_preparing">再生を準備中</string>
+    <string name="folder_fallback">フォルダ</string>
+</resources>

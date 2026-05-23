@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">播放清單</string>
+    <string name="add_folder">新增資料夾</string>
+    <string name="no_audio_folder_title">尚未掃描到音訊資料夾</string>
+    <string name="scanning">掃描中...</string>
+    <string name="metadata_enriching_hint">正在背景補全專輯/標題資訊，可直接播放</string>
+    <string name="car_mode_hint">車機模式建議：允許通知顯示、背景執行及電池不受限，確保投屏與鎖屏控制穩定。</string>
+    <string name="recent_played">最近播放</string>
+    <string name="last_played_file">最後播放檔案：%1$s</string>
+    <string name="last_played_time">最後播放時間：%1$s</string>
+    <string name="never_played">未播放</string>
+    <string name="list_title_fallback">清單</string>
+    <string name="no_playlist_selected">未選擇播放清單</string>
+    <string name="now_playing">正在播放</string>
+    <string name="not_started">尚未開始播放</string>
+    <string name="sort_file_name">檔名</string>
+    <string name="sort_album">專輯</string>
+    <string name="sort_title">標題</string>
+    <string name="play_mode_loop">循環</string>
+    <string name="play_mode_shuffle">隨機</string>
+    <string name="play_mode_single">單曲</string>
+    <string name="cd_refresh">重新整理</string>
+    <string name="cd_add_folder">新增資料夾</string>
+    <string name="cd_play">播放</string>
+    <string name="cd_pause">暫停</string>
+    <string name="cd_play_recent">播放最近項目</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_previous">上一曲</string>
+    <string name="cd_next">下一曲</string>
+    <string name="cd_seek_back_15">快退15秒</string>
+    <string name="cd_seek_forward_15">快進15秒</string>
+    <string name="notification_preparing">準備播放</string>
+    <string name="folder_fallback">資料夾</string>
+</resources>

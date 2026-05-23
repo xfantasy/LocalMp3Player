@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">MP3 Player</string>
+    <string name="playlists_title">Wiedergabelisten</string>
+    <string name="add_folder">Ordner hinzufügen</string>
+    <string name="no_audio_folder_title">Noch keine Audio-Ordner gefunden</string>
+    <string name="scanning">Scannen...</string>
+    <string name="metadata_enriching_hint">Album-/Titel-Metadaten werden im Hintergrund ergänzt. Wiedergabe ist sofort möglich.</string>
+    <string name="car_mode_hint">Auto-Modus-Tipp: Benachrichtigungen, Hintergrundaktivität und uneingeschränkten Akku erlauben, damit Casting und Sperrbildschirm-Steuerung stabil bleiben.</string>
+    <string name="recent_played">Zuletzt gehört</string>
+    <string name="last_played_file">Zuletzt gespielte Datei: %1$s</string>
+    <string name="last_played_time">Zuletzt gespielt: %1$s</string>
+    <string name="never_played">Nie gespielt</string>
+    <string name="list_title_fallback">Liste</string>
+    <string name="no_playlist_selected">Keine Wiedergabeliste ausgewählt</string>
+    <string name="now_playing">Wird abgespielt</string>
+    <string name="not_started">Nicht gestartet</string>
+    <string name="sort_file_name">Dateiname</string>
+    <string name="sort_album">Album</string>
+    <string name="sort_title">Titel</string>
+    <string name="play_mode_loop">Wiederholen</string>
+    <string name="play_mode_shuffle">Zufall</string>
+    <string name="play_mode_single">Einzeln</string>
+    <string name="cd_refresh">Aktualisieren</string>
+    <string name="cd_add_folder">Ordner hinzufügen</string>
+    <string name="cd_play">Abspielen</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_play_recent">Zuletzt abgespieltes starten</string>
+    <string name="cd_back">Zurück</string>
+    <string name="cd_previous">Vorheriger Titel</string>
+    <string name="cd_next">Nächster Titel</string>
+    <string name="cd_seek_back_15">15 Sekunden zurückspulen</string>
+    <string name="cd_seek_forward_15">15 Sekunden vorspulen</string>
+    <string name="notification_preparing">Wiedergabe wird vorbereitet</string>
+    <string name="folder_fallback">Ordner</string>
+</resources>
