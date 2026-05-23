@@ -1,0 +1,8 @@
+## Copy this file to key.properties (same directory as this file)
+## and fill in your real release keystore credentials.
+## Never commit key.properties to Git.
+
+storeFile=/absolute/path/to/your-release-key.jks
+storePassword=YOUR_STORE_PASSWORD
+keyAlias=YOUR_KEY_ALIAS
+keyPassword=YOUR_KEY_PASSWORD

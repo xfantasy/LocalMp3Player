@@ -9,6 +9,9 @@ build/
 
 # Local SDK config
 local.properties
+key.properties
+*.jks
+*.keystore
 
 # OS
 .DS_Store

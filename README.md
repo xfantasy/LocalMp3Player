@@ -48,3 +48,15 @@
 2. 使用 Android Studio 打开此目录 `/Users/xi/workspace/MP3Player`。
 3. 等待 Gradle 同步（首次会下载 Gradle 与依赖）。
 4. 连接手机并运行 `app` 模块（Debug）。
+
+## 发布到 Google Play
+
+发布签名与打包流程见：
+
+- `RELEASE.md`
+
+你只需要：
+
+1. 维护 `key.properties`（本地，不入库）
+2. 每次发版递增 `versionCode` / 更新 `versionName`
+3. 执行 `./gradlew :app:bundleRelease` 并上传 AAB
