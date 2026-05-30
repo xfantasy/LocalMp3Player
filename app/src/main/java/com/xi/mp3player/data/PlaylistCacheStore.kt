@@ -139,35 +139,6 @@ class PlaylistCacheStore(context: Context) :
         }
     }
 
-    fun getLastRefreshMs(): Long? {
-        val db = readableDatabase
-        db.query(
-            "cache_meta",
-            arrayOf("value"),
-            "key=?",
-            arrayOf("last_refresh_ms"),
-            null,
-            null,
-            null
-        ).use { cursor ->
-            if (!cursor.moveToFirst()) return null
-            return cursor.getString(0)?.toLongOrNull()
-        }
-    }
-
-    fun setLastRefreshMs(value: Long) {
-        val db = writableDatabase
-        db.insertWithOnConflict(
-            "cache_meta",
-            null,
-            ContentValues().apply {
-                put("key", "last_refresh_ms")
-                put("value", value.toString())
-            },
-            SQLiteDatabase.CONFLICT_REPLACE
-        )
-    }
-
     private fun upsertPlaylistInternal(db: SQLiteDatabase, playlist: PlaylistFolder) {
         db.insertWithOnConflict(
             "playlist_cache",

@@ -71,15 +71,6 @@ class PlaylistRepository(private val context: Context) {
         cacheStore.upsertPlaylist(playlist)
     }
 
-    suspend fun shouldRefreshNow(maxAgeMs: Long): Boolean = withContext(Dispatchers.IO) {
-        val lastRefresh = cacheStore.getLastRefreshMs() ?: return@withContext true
-        (System.currentTimeMillis() - lastRefresh) >= maxAgeMs
-    }
-
-    suspend fun markRefreshed(nowMs: Long = System.currentTimeMillis()) = withContext(Dispatchers.IO) {
-        cacheStore.setLastRefreshMs(nowMs)
-    }
-
     suspend fun addRootFolder(uri: Uri) = withContext(Dispatchers.IO) {
         runCatching {
             context.contentResolver.takePersistableUriPermission(

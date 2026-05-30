@@ -34,7 +34,6 @@ data class UiState(
 )
 
 class AppViewModel(private val appContext: Context) : ViewModel() {
-    private val dailyRefreshIntervalMs = 24L * 60L * 60L * 1000L
     private val repository = PlaylistRepository(appContext)
     private val playerController = PlayerController(appContext)
 
@@ -51,6 +50,7 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
     private var refreshJob: Job? = null
     private var metadataJob: Job? = null
     private var playbackStartJob: Job? = null
+    private val sortedTracksCache = mutableMapOf<String, List<Track>>()
 
     init {
         observeRoots()
@@ -66,19 +66,15 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
         }
     }
 
-    fun refreshPlaylists(force: Boolean = false) {
+    fun refreshPlaylists() {
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
+            sortedTracksCache.clear()
             metadataJob?.cancel()
             _uiState.update { it.copy(isLoading = true, isMetadataIndexing = false) }
             val roots = repository.getRootFoldersOnce()
             if (roots.isEmpty()) {
                 _uiState.update { it.copy(isLoading = false, playlists = emptyList()) }
-                return@launch
-            }
-            if (!force && !repository.shouldRefreshNow(dailyRefreshIntervalMs)) {
-                _uiState.update { it.copy(isLoading = false) }
-                launchMetadataEnrichment(_uiState.value.playlists)
                 return@launch
             }
             val incremental = mutableListOf<PlaylistFolder>()
@@ -115,19 +111,19 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
                 )
             }
             repository.cachePlaylists(finalFolders)
-            repository.markRefreshed()
             launchMetadataEnrichment(finalFolders)
         }
     }
 
     fun manualRefresh() {
-        refreshPlaylists(force = false)
+        refreshPlaylists()
     }
 
     fun addRootFolder(uri: Uri) {
         viewModelScope.launch {
             repository.addRootFolder(uri)
-            refreshPlaylists(force = true)
+            sortedTracksCache.clear()
+            refreshPlaylists()
         }
     }
 
@@ -145,7 +141,7 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
     }
 
     fun sortedTracks(playlist: PlaylistFolder): List<Track> {
-        return repository.sortedTracks(playlist, _uiState.value.sortType)
+        return sortedTracksCached(playlist, _uiState.value.sortType)
     }
 
     fun startPlaylist(playlist: PlaylistFolder) {
@@ -164,10 +160,10 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
         playbackStartJob = viewModelScope.launch {
             val currentSort = _uiState.value.sortType
             val sortedTracks = withContext(Dispatchers.Default) {
-                repository.sortedTracks(playlist, currentSort)
+                sortedTracksCached(playlist, currentSort)
             }
             val sortedPlaylist = playlist.copy(tracks = sortedTracks)
-            val state = withContext(Dispatchers.IO) { repository.refreshState(playlist) }
+            val state = playlist.state ?: withContext(Dispatchers.IO) { repository.refreshState(playlist) }
             playerController.setPlayMode(state?.playMode ?: PlayMode.LOOP)
             playerController.loadPlaylist(
                 sortedPlaylist,
@@ -191,7 +187,7 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
         playbackStartJob = viewModelScope.launch {
             val currentSort = _uiState.value.sortType
             val sortedTracks = withContext(Dispatchers.Default) {
-                repository.sortedTracks(playlist, currentSort)
+                sortedTracksCached(playlist, currentSort)
             }
             val sortedPlaylist = playlist.copy(tracks = sortedTracks)
             playerController.setPlayMode(playlist.state?.playMode ?: PlayMode.LOOP)
@@ -274,6 +270,7 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
         if (playlists.isEmpty()) return
         metadataJob = viewModelScope.launch {
             repository.enrichMetadataInBackground(playlists) { updatedPlaylist ->
+                sortedTracksCache.clear()
                 _uiState.update { current ->
                     val updatedPlaylists = current.playlists.map { existing ->
                         if (existing.id == updatedPlaylist.id) {
@@ -304,6 +301,7 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
         viewModelScope.launch {
             val cached = repository.loadCachedPlaylists()
             if (cached.isNotEmpty()) {
+                sortedTracksCache.clear()
                 _uiState.update {
                     it.copy(
                         playlists = cached,
@@ -322,9 +320,8 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
                 return@launch
             }
 
-            val shouldRefresh = cached.isEmpty() || repository.shouldRefreshNow(dailyRefreshIntervalMs)
-            if (shouldRefresh) {
-                refreshPlaylists(force = true)
+            if (cached.isEmpty()) {
+                _uiState.update { it.copy(isLoading = false) }
             }
         }
     }
@@ -334,6 +331,20 @@ class AppViewModel(private val appContext: Context) : ViewModel() {
             folder.tracks.any { track ->
                 track.title.isNullOrBlank() && track.album.isNullOrBlank() && (track.durationMs ?: 0L) <= 0L
             }
+        }
+    }
+
+    private fun sortedTracksCached(playlist: PlaylistFolder, sortType: SortType): List<Track> {
+        val signature = playlistTrackSignature(playlist)
+        val key = "${playlist.id}:${sortType.name}:$signature"
+        return sortedTracksCache.getOrPut(key) {
+            repository.sortedTracks(playlist, sortType)
+        }
+    }
+
+    private fun playlistTrackSignature(playlist: PlaylistFolder): Int {
+        return playlist.tracks.fold(playlist.tracks.size) { acc, track ->
+            31 * acc + track.uri.hashCode()
         }
     }
 

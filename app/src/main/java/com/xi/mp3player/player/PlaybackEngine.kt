@@ -35,6 +35,7 @@ object PlaybackEngine {
         get() = _player
 
     private var playlist: PlaylistFolder? = null
+    private val mediaItemCache = mutableMapOf<String, MediaItemCacheEntry>()
 
     private val _currentTrackIndex = MutableStateFlow(-1)
     val currentTrackIndex: StateFlow<Int> = _currentTrackIndex.asStateFlow()
@@ -105,22 +106,35 @@ object PlaybackEngine {
         ensureInitialized()
         ensureServiceRunning()
         this.playlist = playlist
-        val items = playlist.tracks.map { track ->
-            MediaItem.Builder()
-                .setMediaId(track.uri)
-                .setUri(Uri.parse(track.uri))
-                .setMediaMetadata(
-                    MediaMetadata.Builder()
-                        .setTitle(track.title ?: track.fileName)
-                        .setAlbumTitle(track.album)
-                        .build()
-                )
-                .build()
+        val cacheKey = playlist.id
+        val signature = playlist.tracks.fold(playlist.tracks.size) { acc, track ->
+            31 * acc + track.uri.hashCode()
         }
-        _player.setMediaItems(items)
-        val index = startTrackUri?.let { uri ->
-            playlist.tracks.indexOfFirst { it.uri == uri }
-        }?.takeIf { it >= 0 } ?: 0
+        val cacheEntry = mediaItemCache[cacheKey]
+        val resolvedEntry = if (cacheEntry != null && cacheEntry.signature == signature) {
+            cacheEntry
+        } else {
+            val items = playlist.tracks.mapIndexed { index, track ->
+                MediaItem.Builder()
+                    .setMediaId(track.uri)
+                    .setUri(Uri.parse(track.uri))
+                    .setMediaMetadata(
+                        MediaMetadata.Builder()
+                            .setTitle(track.title ?: track.fileName)
+                            .setAlbumTitle(track.album)
+                            .build()
+                    )
+                    .build()
+            }
+            val uriIndexMap = playlist.tracks.mapIndexed { index, track -> track.uri to index }.toMap()
+            MediaItemCacheEntry(
+                signature = signature,
+                items = items,
+                uriIndexMap = uriIndexMap
+            ).also { mediaItemCache[cacheKey] = it }
+        }
+        _player.setMediaItems(resolvedEntry.items)
+        val index = startTrackUri?.let { uri -> resolvedEntry.uriIndexMap[uri] } ?: 0
         _player.prepare()
         _player.seekTo(index, startPositionMs.coerceAtLeast(0L))
         if (autoplay) {
@@ -180,8 +194,15 @@ object PlaybackEngine {
         if (!isInitialized) return
         positionJob?.cancel()
         _player.release()
+        mediaItemCache.clear()
         isInitialized = false
     }
+
+    private data class MediaItemCacheEntry(
+        val signature: Int,
+        val items: List<MediaItem>,
+        val uriIndexMap: Map<String, Int>
+    )
 
     private fun ensureServiceRunning() {
         val intent = Intent(appContext, PlaybackService::class.java)

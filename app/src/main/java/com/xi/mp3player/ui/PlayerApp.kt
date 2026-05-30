@@ -9,6 +9,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -18,6 +19,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,6 +29,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
@@ -82,8 +85,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.composed
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -93,6 +98,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.max
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -1065,6 +1071,35 @@ private fun PlayerTransportControls(
     onNext: () -> Unit,
     sideOffset: androidx.compose.ui.unit.Dp
 ) {
+    val previousInteraction = remember { MutableInteractionSource() }
+    val previousPressed by previousInteraction.collectIsPressedAsState()
+    val previousScale by animateFloatAsState(
+        targetValue = if (previousPressed) 0.92f else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "prev_btn_scale"
+    )
+
+    val playInteraction = remember { MutableInteractionSource() }
+    val playPressed by playInteraction.collectIsPressedAsState()
+    val playScale by animateFloatAsState(
+        targetValue = if (playPressed) 0.95f else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "play_btn_scale"
+    )
+    val playOverlayAlpha by animateFloatAsState(
+        targetValue = if (playPressed) 0.34f else 0.16f,
+        animationSpec = tween(durationMillis = 140),
+        label = "play_btn_overlay_alpha"
+    )
+
+    val nextInteraction = remember { MutableInteractionSource() }
+    val nextPressed by nextInteraction.collectIsPressedAsState()
+    val nextScale by animateFloatAsState(
+        targetValue = if (nextPressed) 0.92f else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "next_btn_scale"
+    )
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -1076,7 +1111,12 @@ private fun PlayerTransportControls(
             modifier = Modifier
                 .align(Alignment.Center)
                 .offset(x = -sideOffset)
-                .size(UiTokens.sideControlButtonTouchSize),
+                .size(UiTokens.sideControlButtonTouchSize)
+                .graphicsLayer {
+                    scaleX = previousScale
+                    scaleY = previousScale
+                },
+            interactionSource = previousInteraction,
             colors = IconButtonDefaults.iconButtonColors(
                 containerColor = Color.Transparent,
                 contentColor = UiTokens.primaryText
@@ -1109,22 +1149,37 @@ private fun PlayerTransportControls(
                 onClick = onTogglePlay,
                 modifier = Modifier
                     .size(142.dp)
+                    .graphicsLayer {
+                        scaleX = playScale
+                        scaleY = playScale
+                    }
                     .clip(CircleShape)
                     .border(2.dp, UiTokens.glassStrokeStrong, CircleShape),
+                interactionSource = playInteraction,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = UiTokens.glassSurface,
+                    containerColor = Color.Transparent,
                     contentColor = UiTokens.primaryText
                 )
             ) {
-                Icon(
-                    if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = if (isPlaying) {
-                        stringResource(R.string.cd_pause)
-                    } else {
-                        stringResource(R.string.cd_play)
-                    },
-                    modifier = Modifier.size(68.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            color = UiTokens.glassSurface.copy(alpha = playOverlayAlpha),
+                            shape = CircleShape
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = if (isPlaying) {
+                            stringResource(R.string.cd_pause)
+                        } else {
+                            stringResource(R.string.cd_play)
+                        },
+                        modifier = Modifier.size(68.dp)
+                    )
+                }
             }
         }
 
@@ -1133,7 +1188,12 @@ private fun PlayerTransportControls(
             modifier = Modifier
                 .align(Alignment.Center)
                 .offset(x = sideOffset)
-                .size(UiTokens.sideControlButtonTouchSize),
+                .size(UiTokens.sideControlButtonTouchSize)
+                .graphicsLayer {
+                    scaleX = nextScale
+                    scaleY = nextScale
+                },
+            interactionSource = nextInteraction,
             colors = IconButtonDefaults.iconButtonColors(
                 containerColor = Color.Transparent,
                 contentColor = UiTokens.primaryText
@@ -1191,12 +1251,24 @@ private fun GlassTopIconButton(
     onClick: () -> Unit,
     content: @Composable () -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.93f else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "glass_top_btn_scale"
+    )
     IconButton(
         onClick = onClick,
         modifier = Modifier
             .size(UiTokens.topBarButtonSize)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clip(CircleShape)
             .border(1.2.dp, UiTokens.glassStroke, CircleShape),
+        interactionSource = interactionSource,
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = UiTokens.glassSurface,
             contentColor = UiTokens.primaryText
@@ -1211,12 +1283,24 @@ private fun GlassRoundActionButton(
     size: androidx.compose.ui.unit.Dp,
     content: @Composable () -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.93f else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "glass_round_btn_scale"
+    )
     IconButton(
         onClick = onClick,
         modifier = Modifier
             .size(size)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clip(CircleShape)
             .border(1.4.dp, UiTokens.glassStrokeStrong, CircleShape),
+        interactionSource = interactionSource,
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = UiTokens.glassSurface,
             contentColor = UiTokens.primaryText
@@ -1250,11 +1334,22 @@ private fun Seek15IconButton(
         stringResource(R.string.cd_seek_forward_15)
     }
 
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.9f else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "seek_btn_scale"
+    )
     IconButton(
         onClick = onClick,
-        modifier = Modifier.size(
-            if (wideTouch) UiTokens.controlButtonTouchSizeLandscape else UiTokens.controlButtonTouchSize
-        ),
+        modifier = Modifier
+            .size(if (wideTouch) UiTokens.controlButtonTouchSizeLandscape else UiTokens.controlButtonTouchSize)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            },
+        interactionSource = interactionSource,
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = Color.Transparent,
             contentColor = UiTokens.primaryText
@@ -1291,8 +1386,10 @@ private fun GlassModeToggle(
     val modes = listOf(PlayMode.LOOP, PlayMode.SHUFFLE, PlayMode.SINGLE)
     val icons = listOf(Icons.Default.Repeat, Icons.Default.Shuffle, Icons.Default.RepeatOne)
     val selected = modes.indexOf(mode).coerceAtLeast(0)
+    val slotSpacing = 5.dp
+    val slotInnerPadding = 5.dp
 
-    Box(
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .height(UiTokens.modeToggleHeight)
@@ -1300,11 +1397,35 @@ private fun GlassModeToggle(
             .border(1.4.dp, UiTokens.glassStroke, CircleShape)
             .background(UiTokens.glassSurface)
     ) {
+        val slotWidth = remember(maxWidth) {
+            ((maxWidth - (slotInnerPadding * 2) - (slotSpacing * 2)) / 3f).coerceAtLeast(0.dp)
+        }
+        val selectedOffset by animateDpAsState(
+            targetValue = slotInnerPadding + (slotWidth + slotSpacing) * selected,
+            animationSpec = tween(durationMillis = 220),
+            label = "mode_selected_offset"
+        )
+        val selectedWidth by animateDpAsState(
+            targetValue = slotWidth,
+            animationSpec = tween(durationMillis = 220),
+            label = "mode_selected_width"
+        )
+
+        Box(
+            modifier = Modifier
+                .padding(vertical = slotInnerPadding)
+                .offset(x = selectedOffset)
+                .width(max(selectedWidth, 0.dp))
+                .fillMaxHeight()
+                .clip(CircleShape)
+                .background(Color(0x40FFFFFF))
+        )
+
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 5.dp, vertical = 5.dp),
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                .padding(horizontal = slotInnerPadding, vertical = slotInnerPadding),
+            horizontalArrangement = Arrangement.spacedBy(slotSpacing),
             verticalAlignment = Alignment.CenterVertically
         ) {
             labels.forEachIndexed { index, label ->
@@ -1314,11 +1435,12 @@ private fun GlassModeToggle(
                         .weight(1f)
                         .fillMaxSize()
                         .clip(CircleShape)
-                        .background(if (selectedThis) Color(0x40FFFFFF) else Color.Transparent)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null
-                        ) { onModeSelected(modes[index]) },
+                        .then(
+                            Modifier.pressScaleClickable(
+                                pressedScale = 0.96f,
+                                onClick = { onModeSelected(modes[index]) }
+                            )
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
                     Row(
@@ -1341,6 +1463,29 @@ private fun GlassModeToggle(
             }
         }
     }
+}
+
+private fun Modifier.pressScaleClickable(
+    pressedScale: Float = 0.94f,
+    onClick: () -> Unit
+): Modifier = composed {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) pressedScale else 1f,
+        animationSpec = tween(durationMillis = 110),
+        label = "press_scale_clickable"
+    )
+    this
+        .graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+        }
+        .clickable(
+            interactionSource = interactionSource,
+            indication = LocalIndication.current,
+            onClick = onClick
+        )
 }
 
 @Composable
